@@ -7,9 +7,11 @@ This repository was very much inspired by [DECT-NR-Plus-Simulation](https://gith
 
 **Classic DECT PHY/MAC Simulation**: Models the core elements of the DECT standard, including time/frequency slotting, packet structure, scrambling, CRC calculation and modulation (GMSK, DBPSK),
 
-**DECT Evolution Extensions**: Supports advanced modulations (e.g. 16QAM, 64QAM) for higher data rates and channel coding (B Field Interleaving not implemented yet) as introduced in DECT Evolution Standard
+**DECT Evolution Extensions**: Supports advanced modulations (e.g. 16QAM, 64QAM) for higher data rates and channel coding including B-field interleaving as introduced in DECT Evolution Standard
 
 - **Turbo Code**: Implements turbo codes for improved error correction performance.
+
+- **B-Field Interleaving**: The turbo-coded and punctured B-field is interleaved with the Turbo-Like block interleaver of ETSI EN 300 175-3 Annex I.4 (parameters {p,q,j} from Tables I.9 and I.10 for P80 and P32). It is applied in the transmitter after puncturing and before scrambling/XCRC, and undone in the receiver after descrambling and before the turbo decoder. It is only active when channel coding is used (`code_rate ~= 1`). See `+mac_layer/b_field_interleaver_idx.m`.
 
 **Transmitter and Receiver modeling**: A very basic synchronisation algorithm based on the preamble. Added receiver diversity modeling: Antenna Selection and Antenna Combining.
 
@@ -45,6 +47,8 @@ Here are some possible example plots:
 
 ## To Do
 - improve synchronisation
+- known turbo code issues (independent of the interleaver): DQPSK at code rate 0.75 fails in `turbo_enc`; D8PSK P32 at 0.8, 16-QAM P32 at 0.6 and 64-QAM P32 at 0.8 fail in `turbo_dec`; 64-QAM at rate 1/3 is not depunctured; code rates 0.5 and 0.4 show residual bit errors
+- B-field interleaving for the P00j (half slot) format is not implemented
 
 ## References
 
